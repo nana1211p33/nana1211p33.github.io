@@ -44,8 +44,7 @@ const css = `
 @keyframes gold-sweep{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 #spin-btn:not(:disabled):not(:hover){animation:spin-pulse 2.4s ease-in-out infinite}
 @keyframes spin-pulse{0%,100%{box-shadow:0 4px 15px rgba(255,71,87,.4)}50%{box-shadow:0 0 30px rgba(255,204,0,.8)}}
-#fx-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-
+#fx-canvas{position:fixed;inset:0;width:100%!important;height:100%!important;pointer-events:none;z-index:2;border:0!important;border-radius:0!important;background:transparent!important;transition:none!important}
 /* 起動時の演出:赤い幕が開き、放射状の光と星の上に名言が打ち出される */
 .startup-quote{overflow:hidden;animation:fadeOut 5.5s forwards}
 .startup-quote-text,.startup-quote-author{position:relative;z-index:1}
