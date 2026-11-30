@@ -5,7 +5,7 @@
 <title>爆音キャラルーレット</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -889,6 +889,75 @@ canvas#roulette{position:relative;z-index:1}
 @keyframes textIn{from{opacity:0;transform:scale(1.5);filter:blur(14px)}}
 @keyframes sheen{to{background-position:-150% 0}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}.startup-quote{animation:fadeOut 1.5s forwards;-webkit-mask:none;mask:none}}
+
+/* ===== v3：視認性アップ＋ソ連プロパガンダ風演出 ===== */
+canvas#fx{background:none;border:0;border-radius:0}
+body::after{content:"";position:fixed;inset:-50%;z-index:3;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .6s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(3%,3%)}}
+.bg-tint{background:radial-gradient(ellipse at 50% 45%,rgba(120,0,16,.1),rgba(14,0,4,.78)),
+ linear-gradient(115deg,transparent 0 58%,rgba(200,16,46,.28) 58% 72%,transparent 72%),
+ repeating-linear-gradient(-35deg,transparent 0 90px,rgba(200,16,46,.09) 90px 150px);animation:wedge 12s ease-in-out infinite alternate}
+@keyframes wedge{to{background-position:0 0,40px 0,0 0}}
+.bg-emblem{animation:slow-spin 90s linear infinite,emb 5s ease-in-out infinite alternate}
+@keyframes emb{to{opacity:.11}}
+.soviet-header{border-bottom:4px solid var(--gold);box-shadow:0 6px 0 #5a0612,0 12px 30px rgba(0,0,0,.6)}
+.scrolling-text span{letter-spacing:.1em}
+.header-btn,.omi-btn{border-radius:14px;border-width:2px;background:linear-gradient(180deg,#d9142f,#8e0a1f)}
+.header-btn:hover,.omi-btn:hover{box-shadow:0 0 22px rgba(255,210,74,.6)}
+.volume-controls{border:1px solid rgba(255,210,74,.5);background:rgba(16,3,7,.85)}
+/* パネル */
+.hamburger-menu,.settings-panel{background:rgba(16,3,7,.94);border-left:4px solid var(--red);box-shadow:-10px 0 40px rgba(0,0,0,.6)}
+.menu-title,.settings-title{color:var(--gold);font-size:1.25rem;letter-spacing:.04em}
+.menu-text{font-size:1.02rem;line-height:1.95;color:#f6f0e8}
+.menu-label,.settings-label{color:#f6f0e8;font-size:.95rem;font-weight:500}
+.menu-section,.settings-section{border-bottom:1px solid rgba(255,210,74,.35)}
+.menu-input,.menu-textarea,.settings-input{border-radius:10px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,210,74,.6)}
+.menu-btn,.add-item-btn,.reset-btn,.settings-file-label{border-radius:10px}
+.item-entry{background:rgba(255,255,255,.06);border:1px solid rgba(255,210,74,.5);border-radius:12px}
+/* 結果・解説カード */
+.result-display,.explanation-display{border:2px solid var(--gold);border-radius:18px;background:linear-gradient(160deg,rgba(150,12,36,.95),rgba(60,4,14,.95))}
+.result-display::before{content:"★ ★ ★";display:block;text-align:center;color:var(--gold);letter-spacing:.5em;font-size:.8rem;margin-bottom:8px}
+.result-quote{font-family:'Noto Serif JP',serif;font-weight:900;color:#fff1b8;font-size:clamp(1.15rem,1.7vw,1.65rem);line-height:1.6;letter-spacing:.03em}
+.result-author{color:#fff;font-style:normal;font-size:1rem;margin-top:12px}
+.explanation-display{background:rgba(18,4,9,.93);border-left:6px solid var(--red)}
+.explanation-display.show{pointer-events:auto}
+.explanation-title{color:#1a0509;background:linear-gradient(90deg,var(--gold),#fff0a8);border:0;border-radius:8px;padding:8px}
+.explanation-content{font-size:1.05rem;line-height:1.9;text-align:left;color:#f6f0e8}
+.explanation-content p{margin:0 0 .7em}
+.gist{background:rgba(255,210,74,.14);border-left:4px solid var(--gold);padding:8px 12px;border-radius:6px;margin-bottom:.9em;font-weight:700;color:#ffe48a}
+.chip{display:inline-block;font-size:.8rem;background:var(--red);color:#fff;padding:2px 12px;border-radius:99px}
+/* 開始ボタン：スタンプ風の円形 */
+#spin-btn{position:fixed;overflow:hidden}
+#spin-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);background-size:250% 100%;animation:shine 3s linear infinite}
+@media(min-width:1101px){
+ .result-display{left:32px;top:130px;width:min(360px,24vw);transform:none;padding:22px 24px}
+ .result-display.show{animation:popL .55s cubic-bezier(.2,1.4,.4,1)}
+ @keyframes popL{from{transform:scale(.85) translateX(-30px)}}
+ .result-quote,.result-author{text-align:left}
+ .explanation-display{top:130px;right:24px;width:min(360px,24vw);max-height:calc(100vh - 500px)}
+ #spin-btn{top:auto;bottom:110px;right:48px;width:190px;height:190px;padding:0;border-radius:50%;font-size:1.5rem;line-height:1.35;border:4px double var(--gold);background:radial-gradient(circle,#e0142f,#8e0a1f)}
+}
+@media(min-width:769px) and (max-height:760px){
+ .roulette-container{width:400px;height:400px;margin-top:100px}
+ canvas#roulette{width:400px!important;height:400px!important}
+ .character-pointer{width:400px;height:400px;right:-224px}
+}
+@media(max-width:1100px){
+ #spin-btn{top:auto;bottom:20px;left:50%;right:auto;margin-left:-100px;width:200px;height:58px;padding:0;border-radius:40px;font-size:1.15rem}
+ .volume-controls{bottom:92px}
+ .explanation-display{display:block;top:auto;bottom:172px;left:12px;right:12px;width:auto;max-width:none;max-height:24vh;padding:12px 14px}
+ .explanation-content{font-size:.95rem;line-height:1.7}
+}
+/* 起動演出：金と黒の縞が走り、星が舞い上がる */
+.intro-bar{position:absolute;left:0;width:100%;height:11vh;z-index:3;background:repeating-linear-gradient(135deg,#ffd24a 0 26px,#1a0509 26px 52px);box-shadow:0 0 30px rgba(255,210,74,.6);animation:barRun 4s ease-in-out forwards}
+.intro-bar.top{top:0}.intro-bar.bot{bottom:0;animation-name:barRunR}
+@keyframes barRun{0%{transform:translateX(-100%)}14%,68%{transform:none}100%{transform:translateX(100%)}}
+@keyframes barRunR{0%{transform:translateX(100%)}14%,68%{transform:none}100%{transform:translateX(-100%)}}
+.intro-star{position:absolute;bottom:-12vmin;z-index:1;font-style:normal;color:var(--gold);font-size:var(--s);text-shadow:0 0 14px var(--gold);animation:starUp var(--d) ease-in var(--dl) both}
+@keyframes starUp{to{transform:translateY(-130vh) rotate(720deg)}}
+.clickstar{position:fixed;z-index:9000;pointer-events:none;font-style:normal;color:var(--gold);text-shadow:0 0 12px var(--gold);transform:translate(-50%,-50%);animation:cs .7s ease-out forwards}
+@keyframes cs{to{transform:translate(-50%,-160%) scale(2.2) rotate(180deg);opacity:0}}
 </style>
 </head>
 
@@ -1531,6 +1600,57 @@ addQuotes("ガガーリン","ユーリイ・ガガーリン","Юрий Гага�
  ["空はとても暗く、地球は青みがかっていた","帰還後の感想。日本では「地球は青かった」として有名ですが、これは日本語での要約的な訳し方です。"]
 ]);
 
+
+const addQ=(key,name,ru,list)=>{quotes[key]=(quotes[key]||[]).concat(list.map(([text,gist,explanation,tag])=>({text,gist,tag,explanation,author:ru?`${name} / ${ru}`:name})))};
+addQ("レーニン","ウラジーミル・レーニン","Владимир Ленин",[
+ ["全権力をソヴィエトへ！","政治の主役を、労働者・兵士の代表会議に渡せという呼びかけ。","1917年4月、レーニンが「四月テーゼ」で掲げた合言葉。ソヴィエトとは労働者や兵士の代表による評議会のこと。十月革命の旗印になった。","1917年"],
+ ["火花から炎が燃え上がる","小さな行動も、広がれば大きな運動になる。","レーニンが創刊した新聞『イスクラ（火花）』の標語。ロシアの詩人の詩句を借りたもの。","1900年"],
+ ["働かざる者、食うべからず","働かずに他人の成果で暮らすことは認めない。","革命直後の1918年のソヴィエト憲法に盛り込まれた原則。のちの1936年憲法にも引き継がれた。","1918年"],
+ ["社会主義とは、まず何より記録と管理である","理想を語るより、数えて記録して管理する地道な仕事が大事。","1917年の論文での考え方。生産や分配を正確に把握できなければ、新しい社会は動かせないと訴えた。","1917年"]
+]);
+addQ("スターリン","ヨシフ・スターリン","Иосиф Сталин",[
+ ["息子は父の責任を負わない","親が罪を問われても、子に罪はないという建前。","1935年12月の演説。ただし実際の大粛清では家族も処罰される例が多く、言葉と現実の落差がよく指摘される。","1935年"],
+ ["兄弟姉妹の皆さん！","独ソ戦の開始直後、国民に直接語りかけた呼びかけ。","1941年7月3日のラジオ演説の冒頭。ふだんは「同志」と呼ぶスターリンが、あえて親しい呼び方を選び、団結を求めた。","1941年"],
+ ["ヒトラーたちは現れては消えるが、ドイツ国民とドイツ国家は残る","敵はナチス政権であり、ドイツ人全体ではないという線引き。","1942年2月の命令で述べた一節。戦争の目的を「国民の絶滅」ではなく「ナチス打倒」と位置づけた。","1942年"],
+ ["作家は人間の魂の技師である","文学は人の心をつくる仕事だという、国家からの期待。","1932年、作家との会合で語ったと伝えられる。のちに「社会主義リアリズム」の標語になった。","伝聞"]
+]);
+addQ("フルシチョフ","ニキータ・フルシチョフ","Никита Хрущёв",[
+ ["アメリカに追いつき、追い越せ","生産力でアメリカを上回ろう、という目標。","1957年、牛乳・肉・バターの生産でアメリカに追いつくと宣言した。実現はしなかったが、競争の時代を象徴する標語になった。","1957年"],
+ ["現在の世代のソ連人は、共産主義のもとで暮らすことになる","約20年後には共産主義社会が来る、という大胆な約束。","1961年の党綱領の一節。1980年までに実現するとされたが、もちろん実現せず、のちに笑い話の種になった。","1961年"],
+ ["トウモロコシは畑の女王","家畜のエサ用にトウモロコシを広げる運動の標語。","アメリカ視察後、全国で栽培を広げようとした。ただし気候に合わない土地も多く、失敗も目立った。","標語"]
+]);
+addQ("ブレジネフ","レオニード・ブレジネフ","Леонид Брежнев",[
+ ["経済は節約的でなければならない","無駄を減らし、効率を上げようという訴え。","1981年の党大会での言葉。ところが経済の停滞は続き、「経済は経済的に」という言い回しが皮肉の対象にもなった。","1981年"],
+ ["平和綱領","アメリカとの緊張を和らげる外交方針。","1971年の党大会で打ち出した。核軍縮交渉（SALT）や欧州安全保障会議につながり、デタント（緊張緩和）の時代を支えた。","1971年"]
+]);
+addQ("ゴルバチョフ","ミハイル・ゴルバチョフ","Михаил Горбачёв",[
+ ["選択の自由は、普遍的な原則である","どの国も、自分の進む道を自分で選ぶ権利がある。","1988年12月、国連総会の演説。東欧への軍事介入をやめる方針を示し、翌年の東欧革命につながった。","1988年"],
+ ["プロセスは動き出した","改革はもう始まった。後戻りはしない。","ペレストロイカ初期の合言葉として知られる。変化への自信と、同時に歯止めがきかなくなる予感も含んでいた。","1980年代"],
+ ["再建、情報公開、加速","ペレストロイカ・グラスノスチ・ウスカレーニエの三つ組。","経済を立て直し、情報を公開し、発展を加速させる。ゴルバチョフ改革の基本スローガン。","標語"]
+]);
+addQ("ガガーリン","ユーリイ・ガガーリン","Юрий Гагарин",[
+ ["人々よ、この美しさを守り、増やしていこう。壊してはならない","宇宙から見た地球の美しさを守ろうという呼びかけ。","1961年、宇宙飛行から戻ったあとの言葉。国や体制を超えて、地球そのものを大切にしようと語った。","1961年"]
+]);
+addQ("起動時","ウラジーミル・レーニン","",[
+ ["全権力をソヴィエトへ！","政治の主役を、労働者・兵士の代表会議に渡せという呼びかけ。","1917年4月、レーニンが掲げた合言葉。十月革命の旗印になった。","1917年"]
+]);
+addQ("起動時","マクシム・ゴーリキー","",[
+ ["人間——なんと誇らしい響きだろう","人間そのものを讃える、有名な一節。","1902年の戯曲『どん底』のせりふ。ソ連では文学の巨匠ゴーリキーの代表的な言葉として親しまれた。","1902年"]
+]);
+addQ("起動時","ワレンチナ・テレシコワ","",[
+ ["私はチャイカ（かもめ）だ！","女性初の宇宙飛行士が、宇宙から送った交信。","1963年、ボストーク6号の呼び出し符号が「チャイカ（かもめ）」だった。ガガーリンに続く、ソ連宇宙開発の象徴的な瞬間。","1963年"]
+]);
+addQ("起動時","ウラジーミル・マヤコフスキー","",[
+ ["レーニンは生きた、レーニンは生きている、レーニンは生きるだろう","詩人が、亡きレーニンの存在を讃えたフレーズ。","1924年ごろの詩の一節で、ソ連では標語として広まった。","1924年"]
+]);
+
+function renderExplain(q){
+ const c=document.getElementById("explanation-content");c.textContent="";
+ if(q.gist){const g=document.createElement("div");g.className="gist";g.textContent="ひとことで：" + q.gist;c.appendChild(g)}
+ (q.explanation.match(/[^。]+。?/g)||[]).forEach(t=>{const p=document.createElement("p");p.textContent=t;c.appendChild(p)});
+ if(q.tag){const t=document.createElement("span");t.className="chip";t.textContent=q.tag;c.appendChild(t)}
+}
+
 let currentRotation = 0;
 let loadedImages = [];
 let currentQuote = null;
@@ -1667,7 +1787,7 @@ btn.addEventListener("click", () => {
         document.getElementById("result-display").classList.add("show");
         
         document.getElementById("explanation-title").textContent = "名言解説";
-        document.getElementById("explanation-content").textContent = randomQuote.explanation;
+        renderExplain(randomQuote);
         document.getElementById("explanation-display").classList.add("show");
         
     }, spinDuration);
@@ -1716,6 +1836,12 @@ renderItemList();
   const rd=document.getElementById("result-display");
   new MutationObserver(()=>{if(rd.classList.contains("show")){box.classList.remove("hot");if(!reduce)burst(180)}}).observe(rd,{attributes:true,attributeFilter:["class"]});
 })();
+</script>
+<script>
+(()=>{const s=document.getElementById("startup-quote");
+if(s){for(const p of["top","bot"]){const b=document.createElement("i");b.className="intro-bar "+p;s.appendChild(b)}
+for(let i=0;i<18;i++){const t=document.createElement("i");t.className="intro-star";t.textContent="★";t.style.cssText=`left:${Math.random()*100}%;--s:${14+Math.random()*40}px;--d:${1.6+Math.random()*1.6}s;--dl:${Math.random()*1.4}s`;s.appendChild(t)}}
+document.addEventListener("click",e=>{const t=document.createElement("i");t.className="clickstar";t.textContent="★";t.style.left=e.clientX+"px";t.style.top=e.clientY+"px";document.body.appendChild(t);setTimeout(()=>t.remove(),700)});})();
 </script>
 </body>
 </html>
